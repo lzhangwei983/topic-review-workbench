@@ -1,0 +1,16 @@
+# Topic Review Workbench
+
+> Dual REST + MCP Streamable HTTP gateway, SQLite WAL cross-agent handoff message bus, headless CLI runner, and 100-point five-dimensional AI/tech content topic review rubric (`R1–R6` redlines + `S/A/B/C` grading).
+
+## Run & Configure
+- Install: `pip install -r requirements.txt`
+- Configure: copy `.gateway.env.example` to `.gateway.env` and set `TOPIC_REVIEW_PREFIX`
+- Run gateway: `python gateway_server.py`
+- Run headless CLI: `python review_topics.py --text "<topics>" --dry-run`
+
+## Key Modules
+- `gateway_server.py`: Starlette + Uvicorn + MCP Streamable HTTP server exposing topic review jobs and persistent SQLite WAL agent handoff bus (`post_handoff_note`, `read_handoff_notes`, `ack_handoff_note`)
+- `review_topics.py`: Cross-platform headless CLI wrapper with lock serialization and dry-run mode
+- `references/02_rubric_and_redlines.md`: 100-point 5D scoring rubric, R1–R6 hard redlines, and S/A/B/C grading thresholds
+- `skill/SKILL.md`: Portable AI Agent skill definition
+- `HEADLESS_WRAPPER_PROMPT.md`: Prompt contract for headless topic-review execution

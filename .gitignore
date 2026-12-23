@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.gateway.env
+.review.lock
+handoff/
+reviews/REVIEW_LEDGER.md
+reviews/archive/*.md
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store
+Thumbs.db
